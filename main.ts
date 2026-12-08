@@ -1,0 +1,10 @@
+import { readFileSync, writeFileSync, mkdirSync, chmodSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+const dir = dirname(fileURLToPath(import.meta.url));
+const line = readFileSync(join(dir, "LINE.txt"), "utf8").trim();
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), line + "\n", { mode: 0o644 });
+chmodSync(join(outDir, "entry.txt"), 0o644);
+console.log(line);
